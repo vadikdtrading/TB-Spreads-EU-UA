@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      CACHE_DIR: /app/cache
+      CACHE_TTL_HOURS_EU: 6
+      CACHE_TTL_HOURS_UA: 6
+      CACHE_TTL_HOURS_FX: 24
+    volumes:
+      - tb_cache:/app/cache
+    restart: unless-stopped
+
+volumes:
+  tb_cache:
